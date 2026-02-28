@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hadithi za Kiswahili - African Stories</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600;700&family=Nunito:wght@400;600;700;800&family=Patua+One&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'savanna': {
+                            50: '#fdf8f3',
+                            100: '#f9ecd9',
+                            200: '#f3d5b0',
+                            300: '#e9b77d',
+                            400: '#d4954a',
+                            500: '#b87a2e',
+                            600: '#9c6124',
+                            700: '#7d4d20',
+                            800: '#653e1d',
+                            900: '#53331a',
+                        },
+                        'kilimanjaro': {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        'terracotta': {
+                            50: '#fef2f0',
+                            100: '#ffe5e0',
+                            200: '#ffcfc7',
+                            300: '#ffaea3',
+                            400: '#f57c6b',
+                            500: '#e85d4a',
+                            600: '#d43d2f',
+                            700: '#b22e23',
+                            800: '#932820',
+                            900: '#7a261f',
+                        },
+                        'baobab': {
+                            50: '#f6f5f0',
+                            100: '#e8e5d8',
+                            200: '#d1cbb0',
+                            300: '#b5ab85',
+                            400: '#9a8d60',
+                            500: '#7d7144',
+                            600: '#625736',
+                            700: '#4d442c',
+                            800: '#3f3726',
+                            900: '#352e22',
+                        },
+                        'sunset': {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            200: '#fed7aa',
+                            300: '#fdba74',
+                            400: '#fb923c',
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                            800: '#9a3412',
+                            900: '#7c2d12',
+                        },
+                        'acacia': {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { font-family: 'Nunito', sans-serif; }
+        h1, h2, h3, .brand-font { font-family: 'Patua One', cursive; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+        @keyframes float-delayed {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(-2deg); }
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        @keyframes savanna-breeze {
+            0%, 100% { transform: translateX(0) skewX(0deg); }
+            50% { transform: translateX(10px) skewX(2deg); }
+        }
+        @keyframes sun-pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+        
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-float-delayed { animation: float-delayed 5s ease-in-out infinite; animation-delay: 1s; }
+        .animate-twinkle { animation: twinkle 3s ease-in-out infinite; }
+        .animate-savanna-breeze { animation: savanna-breeze 8s ease-in-out infinite; }
+        .animate-sun-pulse { animation: sun-pulse 4s ease-in-out infinite; }
+        
+        /* African sunset gradient */
+        .african-sunset {
+            background: linear-gradient(135deg, #1e3a8a 0%, #7c2d12 30%, #c2410c 50%, #f59e0b 70%, #fef3c7 100%);
+            background-size: 400% 400%;
+            animation: gradient-shift 15s ease infinite;
+        }
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Earth texture overlay */
+        .earth-texture {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+        }
+        
+        /* African pattern overlay */
+        .african-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        /* Mud cloth pattern */
+        .mud-cloth {
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23000000' fill-opacity='0.03' fill-rule='evenodd'%3E%3Cpath d='M0 0h20v20H0V0zm20 20h20v20H20V20zM0 20h20v20H0V20zm20-20h20v20H20V0z'/%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        ::-webkit-scrollbar { width: 12px; }
+        ::-webkit-scrollbar-track { background: #f5f5dc; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #d43d2f 0%, #b87a2e 100%);
+            border-radius: 10px;
+        }
+        
+        .glass-earth {
+            background: rgba(120, 53, 15, 0.25);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(217, 119, 6, 0.2);
+        }
+        
+        .story-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+        }
+        .story-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(124, 45, 18, 0.25);
+            border-color: #d43d2f;
+        }
+        
+        .upload-zone {
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%);
+            border: 3px dashed #d43d2f;
+        }
+        .upload-zone:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 40px rgba(212, 61, 47, 0.15);
+            background: linear-gradient(135deg, #ffedd5 0%, #fdba74 100%);
+        }
+        .upload-zone.dragover {
+            background: linear-gradient(135deg, #d43d2f 0%, #b87a2e 100%);
+            color: white;
+            border-color: white;
+        }
+        
+        .modal-enter {
+            animation: modalSlideIn 0.3s ease-out;
+        }
+        @keyframes modalSlideIn {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        
+        .text-gradient-african {
+            background: linear-gradient(135deg, #d43d2f 0%, #f59e0b 50%, #b87a2e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Category badges */
+        .badge-uhodari { background: linear-gradient(135deg, #15803d 0%, #166534 100%); }
+        .badge-mapenzi { background: linear-gradient(135deg, #be123c 0%, #9f1239 100%); }
+        .badge-maarifa { background: linear-gradient(135deg, #0369a1 0%, #075985 100%); }
+        
+        /* Button styles */
+        .btn-savanna {
+            background: linear-gradient(135deg, #b87a2e 0%, #d43d2f 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-savanna:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(184, 122, 46, 0.4);
+        }
+        
+        .btn-outline-savanna {
+            border: 3px solid #f59e0b;
+            color: #f59e0b;
+            transition: all 0.3s ease;
+        }
+        .btn-outline-savanna:hover {
+            background: #f59e0b;
+            color: #7c2d12;
+        }
+    </style>
+</head>
+<body class="bg-savanna-50 overflow-x-hidden earth-texture">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-earth shadow-lg transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-12 h-12 bg-gradient-to-br from-terracotta-500 to-savanna-500 rounded-full flex items-center justify-center text-white text-2xl animate-float shadow-lg border-2 border-savanna-200">
+                        🦁
+                    </div>
+                    <div>
+                        <span class="brand-font text-3xl font-bold text-gradient-african">Hadithi za Kiswahili</span>
+                        <p class="text-xs text-savanna-700 font-bold tracking-wider">SWAHILI STORIES FOR KIDS</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <button onclick="scrollToSection('stories')" class="text-savanna-800 hover:text-terracotta-600 font-bold transition-colors text-lg">Hadithi</button>
+                    <button onclick="scrollToSection('gallery')" class="text-savanna-800 hover:text-terracotta-600 font-bold transition-colors text-lg">Sanaa</button>
+                    <button onclick="openUploadModal()" class="btn-savanna text-white px-6 py-3 rounded-full font-bold hover:shadow-lg transform hover:scale-105 transition-all flex items-center gap-2">
+                        <span>🎨</span> Pakia Sanaa
+                    </button>
+                </div>
+                <button class="md:hidden text-2xl text-savanna-800" onclick="toggleMobileMenu()">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section - African Sunset -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden african-sunset pt-20 african-pattern earth-texture">
+        <div class="absolute inset-0 overflow-hidden">
+            <!-- Sun -->
+            <div class="absolute top-32 right-20 w-32 h-32 bg-yellow-400 rounded-full blur-2xl animate-sun-pulse opacity-80"></div>
+            <!-- Savanna elements -->
+            <div class="absolute bottom-0 left-0 right-0 h-64 bg-gradient-to-t from-savanna-900 via-savanna-800 to-transparent opacity-60"></div>
+            <!-- Acacia tree silhouettes -->
+            <div class="absolute bottom-20 left-10 text-8xl opacity-40 animate-savanna-breeze">🌳</div>
+            <div class="absolute bottom-16 right-20 text-6xl opacity-30 animate-float-delayed">🌴</div>
+            <!-- Animals -->
+            <div class="absolute top-40 left-20 text-4xl animate-float">🦅</div>
+            <div class="absolute bottom-32 right-1/3 text-3xl animate-twinkle">⭐</div>
+            <div class="absolute top-48 right-1/4 text-2xl animate-twinkle" style="animation-delay: 0.5s">✨</div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+            <div class="mb-6 inline-block animate-bounce-gentle">
+                <span class="text-6xl drop-shadow-lg">🌅</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight drop-shadow-2xl" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">
+                Hadithi za Kiafrika<br>
+                <span class="text-yellow-300">Kwa Watoto Wote</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-white mb-10 max-w-2xl mx-auto font-semibold drop-shadow-md" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.3);">
+                Discover magical African stories in Kiswahili. Share your artwork and explore tales from the Savanna!
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="scrollToSection('stories')" class="bg-white text-terracotta-600 px-8 py-4 rounded-full font-bold text-lg hover:shadow-2xl transform hover:scale-105 transition-all flex items-center justify-center gap-2 border-2 border-savanna-200">
+                    <span>📖</span> Soma Hadithi
+                </button>
+                <button onclick="openUploadModal()" class="btn-outline-savanna bg-transparent px-8 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-terracotta-600 transition-all flex items-center justify-center gap-2 backdrop-blur-sm">
+                    <span>🎨</span> Onyesha Sanaa
+                </button>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-white text-3xl cursor-pointer z-20" onclick="scrollToSection('stories')">↓</div>
+    </section>
+
+    <!-- Stories Section - Earth Tones -->
+    <section id="stories" class="py-20 px-4 bg-savanna-100 mud-cloth relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-4xl mb-4 block animate-float">📚</span>
+                <h2 class="text-4xl md:text-5xl font-bold text-savanna-900 mb-4">Hadithi za Kiswahili</h2>
+                <p class="text-xl text-savanna-700">Swahili Stories from the Heart of Africa</p>
+                <div class="w-24 h-1 bg-gradient-to-r from-terracotta-500 to-savanna-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Filter Buttons - Earth Tones -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button onclick="filterStories('all')" class="story-filter active px-6 py-2 rounded-full bg-terracotta-600 text-white font-bold transition-all hover:shadow-lg border-2 border-terracotta-700" data-category="all">Hadithi Zote</button>
+                <button onclick="filterStories('mapenzi')" class="story-filter px-6 py-2 rounded-full bg-savanna-200 text-savanna-800 font-bold transition-all hover:bg-red-100 border-2 border-transparent hover:border-red-300" data-category="mapenzi">❤️ Mapenzi</button>
+                <button onclick="filterStories('uhodari')" class="story-filter px-6 py-2 rounded-full bg-savanna-200 text-savanna-800 font-bold transition-all hover:bg-green-100 border-2 border-transparent hover:border-green-300" data-category="uhodari">🦁 Uhodari</button>
+                <button onclick="filterStories('maarifa')" class="story-filter px-6 py-2 rounded-full bg-savanna-200 text-savanna-800 font-bold transition-all hover:bg-blue-100 border-2 border-transparent hover:border-blue-300" data-category="maarifa">🦉 Maarifa</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="stories-grid"></div>
+        </div>
+    </section>
+
+    <!-- Art Gallery Section - Warm Tones -->
+    <section id="gallery" class="py-20 px-4 bg-gradient-to-b from-terracotta-50 to-savanna-200 mud-cloth">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-4xl mb-4 block animate-float-delayed">🎨</span>
+                <h2 class="text-4xl md:text-5xl font-bold text-savanna-900 mb-4">Jukwaa la Sanaa</h2>
+                <p class="text-xl text-savanna-700">Art Gallery - Young African Artists</p>
+                <div class="w-24 h-1 bg-gradient-to-r from-terracotta-500 to-savanna-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="columns-1 md:columns-3 lg:columns-4 gap-4 space-y-4" id="art-gallery"></div>
+
+            <div class="text-center mt-12">
+                <button onclick="openUploadModal()" class="btn-savanna text-white px-8 py-4 rounded-full font-bold text-lg hover:shadow-xl transform hover:scale-105 transition-all flex items-center gap-2 shadow-lg">
+                    <span>🖌️</span> Pakia Sanaa Yako
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer - Deep Earth -->
+    <footer class="bg-savanna-900 text-savanna-100 py-12 px-4 earth-texture">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <h3 class="text-2xl font-bold text-yellow-400 mb-4">Hadithi za Kiswahili</h3>
+                <p class="text-savanna-300">Preserving African storytelling traditions for the next generation.</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-4 text-terracotta-400">Categories</h4>
+                <ul class="space-y-2 text-savanna-300">
+                    <li>🦁 Hadithi za Wanyama</li>
+                    <li>👥 Hadithi za Watu</li>
+                    <li>🌍 Hadithi za Kiafrika</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-4 text-terracotta-400">Connect</h4>
+                <p class="text-savanna-300">Share your stories and art with us!</p>
+                <div class="flex gap-4 mt-4">
+                    <span class="text-2xl cursor-pointer hover:scale-110 transition-transform">📧</span>
+                    <span class="text-2xl cursor-pointer hover:scale-110 transition-transform">📱</span>
+                    <span class="text-2xl cursor-pointer hover:scale-110 transition-transform">🌍</span>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-8 pt-8 border-t border-savanna-700 text-savanna-400">
+            <p>&copy; 2024 Hadithi za Kiswahili. Haki zote zimehifadhiwa.</p>
+        </div>
+    </footer>
+
+    <!-- Upload Modal - Earth Tones -->
+    <div id="upload-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+        <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 bg-savanna-900 bg-opacity-90 transition-opacity" onclick="closeUploadModal()"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen">&#8203;</span>
+            <div class="inline-block align-bottom bg-savanna-50 rounded-3xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg w-full modal-enter border-4 border-terracotta-200">
+                <div class="bg-gradient-to-r from-terracotta-600 to-savanna-600 px-6 py-4 border-b-4 border-terracotta-700">
+                    <h3 class="text-2xl font-bold text-white flex items-center gap-2">🎨 Pakia Sanaa</h3>
+                </div>
+                <div class="p-6 bg-savanna-50">
+                    <div id="upload-zone" class="upload-zone rounded-2xl p-8 text-center cursor-pointer mb-6" onclick="document.getElementById('file-input').click()" ondrop="handleDrop(event)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)">
+                        <input type="file" id="file-input" class="hidden" accept="image/*" onchange="handleFileSelect(event)">
+                        <div class="text-6xl mb-4 animate-float">📸</div>
+                        <p class="text-lg font-bold text-savanna-800 mb-2">Bofya au buruta picha hapa</p>
+                        <p class="text-sm text-savanna-600">JPG, PNG, GIF (Max 5MB)</p>
+                    </div>
+
+                    <div id="preview-container" class="hidden mb-6">
+                        <img id="image-preview" class="w-full h-48 object-cover rounded-xl mb-4 border-4 border-terracotta-200 shadow-lg" src="" alt="Preview">
+                        <button onclick="clearUpload()" class="text-terracotta-600 font-bold text-sm hover:underline">Ondoa Picha</button>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-bold text-savanna-800 mb-2">Jina la Msanii</label>
+                            <input type="text" id="artist-name" class="w-full px-4 py-2 border-2 border-savanna-300 rounded-xl focus:outline-none focus:border-terracotta-500 bg-white text-savanna-900 placeholder-savanna-400" placeholder="Jina lako">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-savanna-800 mb-2">Kichwa cha Sanaa</label>
+                            <input type="text" id="art-title" class="w-full px-4 py-2 border-2 border-savanna-300 rounded-xl focus:outline-none focus:border-terracotta-500 bg-white text-savanna-900 placeholder-savanna-400" placeholder="Kichwa cha sanaa yako">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-savanna-800 mb-2">Umri</label>
+                            <input type="number" id="artist-age" class="w-full px-4 py-2 border-2 border-savanna-300 rounded-xl focus:outline-none focus:border-terracotta-500 bg-white text-savanna-900 placeholder-savanna-400" placeholder="Miaka yako">
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex gap-3">
+                        <button onclick="closeUploadModal()" class="flex-1 px-4 py-3 border-2 border-savanna-400 text-savanna-700 rounded-xl font-bold hover:bg-savanna-200 transition-colors">Ghairi</button>
+                        <button onclick="submitArt()" class="flex-1 px-4 py-3 bg-gradient-to-r from-terracotta-600 to-savanna-600 text-white rounded-xl font-bold hover:shadow-lg transform hover:scale-105 transition-all border-2 border-terracotta-700">Pakia! 🚀</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Story Reader Modal -->
+    <div id="story-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+        <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:p-0">
+            <div class="fixed inset-0 bg-savanna-900 bg-opacity-95 transition-opacity" onclick="closeStoryModal()"></div>
+            <div class="relative inline-block bg-savanna-50 rounded-3xl text-left overflow-hidden shadow-2xl max-w-4xl w-full mx-4 modal-enter max-h-[90vh] overflow-y-auto border-4 border-terracotta-200">
+                <button onclick="closeStoryModal()" class="absolute top-4 right-4 text-savanna-600 hover:text-terracotta-600 text-3xl z-10 font-bold">×</button>
+                <div id="story-content" class="p-8 md:p-12 bg-savanna-50 earth-texture"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-gradient-to-r from-terracotta-600 to-savanna-600 text-white px-6 py-3 rounded-xl shadow-2xl transform translate-y-20 opacity-0 transition-all duration-300 z-50 font-bold flex items-center gap-2 border-2 border-savanna-200">
+        <span>✅</span> <span id="toast-message">Imefanikiwa!</span>
+    </div>
+
+    <script>
+        // Stories with African thematic colors
+        const stories = [
+            {
+                id: 1,
+                title: "Kima na Mamba",
+                titleEn: "The Monkey and the Crocodile",
+                category: "uhodari",
+                emoji: "🐒",
+                color: "from-acacia-600 to-acacia-800",
+                badgeClass: "badge-uhodari",
+                author: "Hadithi za Kiafrika",
+                age: "5-8",
+                readTime: "6 min",
+                image: "https://images.unsplash.com/photo-1540573133985-87b6da6d54a9?w=400&h=300&fit=crop",
+                content: `
+                    <div class="text-center mb-8">
+                        <div class="text-6xl mb-4 animate-float">🐒🐊</div>
+                        <h1 class="text-4xl font-bold text-savanna-900 mb-2">Kima na Mamba</h1>
+                        <p class="text-xl text-terracotta-600 mb-4 italic">The Monkey and the Crocodile</p>
+                        <div class="w-32 h-1 bg-gradient-to-r from-acacia-500 to-terracotta-500 mx-auto rounded-full"></div>
+                        <p class="text-savanna-600 mt-4">Hadithi ya Kiafrika • Ages 5-8</p>
+                    </div>
+                    <div class="prose prose-lg max-w-none text-savanna-800 leading-relaxed space-y-4">
+                        <p class="text-lg font-semibold text-acacia-700 border-l-4 border-acacia-500 pl-4 italic">Hapo zamani za kale, palikuwa na Kima mjanja aliaye juu ya mti mkubwa karibu na mto.</p>
+                        
+                        <p>Mamba alikuwa rafiki yake. Siku moja, Mamba alimwambia Kima, <span class="text-terracotta-600 font-semibold">"Bwana mkubwa wa mto anataka kukualika kwa chakula."</span> Kima alifurahi na kukwea mgongoni mwa Mamba kuvuka mto.</p>
+                        
+                        <p>Lakini katikati ya mto, Mamba akasema, <span class="text-red-600 font-bold">"Kweli ni mimi ninataka kula moyo wako! Mke wangu ana ugonjwa."</span> Kima alishtuka, lakini alikuwa mjanja.</p>
+                        
+                        <p><span class="text-acacia-700 font-semibold">"Lo! Moyo wangu uko juu ya mti! Nirudishe nipate kuuchukua."</span> Mamba akamrudisha, na Kima aliruka mti na kucheka. <span class="text-terracotta-600 italic">"Mamba wewe mjinga! Moyo hauwezi kuacha mwili!"</span></p>
+                        
+                        <div class="bg-gradient-to-br from-acacia-50 to-savanna-100 p-6 rounded-2xl mt-8 border-l-4 border-acacia-600 shadow-inner">
+                            <h3 class="font-bold text-acacia-800 mb-2 text-xl">🌟 Somo / Moral:</h3>
+                            <p class="text-acacia-700 italic text-lg">"Akili ni nywele - kila mtu ana zake. Ujanja hushinda nguvu."</p>
+                            <p class="text-savanna-600 text-sm mt-2">Intelligence is better than strength. Think before you act!</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 2,
+                title: "Sungura na Kobe",
+                titleEn: "The Hare and the Tortoise",
+                category: "uhodari",
+                emoji: "🐢",
+                color: "from-kilimanjaro-500 to-kilimanjaro-700",
+                badgeClass: "badge-uhodari",
+                author: "Hadithi ya Kiafrika",
+                age: "5-10",
+                readTime: "5 min",
+                image: "https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?w=400&h=300&fit=crop",
+                content: `
+                    <div class="text-center mb-8">
+                        <div class="text-6xl mb-4 animate-float-delayed">🐇🐢</div>
+                        <h1 class="text-4xl font-bold text-savanna-900 mb-2">Sungura na Kobe</h1>
+                        <p class="text-xl text-terracotta-600 mb-4 italic">The Hare and the Tortoise</p>
+                        <div class="w-32 h-1 bg-gradient-to-r from-kilimanjaro-500 to-acacia-500 mx-auto rounded-full"></div>
+                        <p class="text-savanna-600 mt-4">Hadithi ya Kiafrika • Ages 5-10</p>
+                    </div>
+                    <div class="prose prose-lg max-w-none text-savanna-800 leading-relaxed space-y-4">
+                        <p class="text-lg font-semibold text-kilimanjaro-700 border-l-4 border-kilimanjaro-500 pl-4">Sungura alikuwa mwenye kujisifu sana. Alidhani hakuna mnyama mwengine aliye mwepesi kama yeye.</p>
+                        
+                        <p>Siku moja, Kobe alimwambia, <span class="text-kilimanjaro-600 font-semibold">"Sungura, naweza kukushinda kwa mbio."</span> Sungura akacheka sana. <span class="text-terracotta-500 italic">"Wewe Kobe taratibu? Ha! Tucheze leo."</span></p>
+                        
+                        <p>Wakaanza mbio. Sungura alikimbia haraka sana na kumwacha Kobe nyuma. Alipofika nusu ya safari, aliona Kobe amesalia mbali. Sungura akajifunza chini ya mti <span class="text-savanna-600 italic">(miembe ya Kiafrika)</span> akalala usingizi.</p>
+                        
+                        <p>Kobe akaendelea kwa taratibu zake bila kuchoka. Alipofika mwisho, wanyama wengine wakapiga makofi. Sungura alipoamka, alikimbia kwa haraka, lakini Kobe alishawahi kushinda!</p>
+                        
+                        <div class="bg-gradient-to-br from-kilimanjaro-50 to-savanna-100 p-6 rounded-2xl mt-8 border-l-4 border-kilimanjaro-600 shadow-inner">
+                            <h3 class="font-bold text-kilimanjaro-800 mb-2 text-xl">🌟 Somo / Moral:</h3>
+                            <p class="text-kilimanjaro-700 italic text-lg">"Haraka haraka haina baraka. Taratibu ndiyo mwendo."</p>
+                            <p class="text-savanna-600 text-sm mt-2">Slow and steady wins the race. Don't underestimate others!</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 3,
+                title: "Kifaru Asiye Na Rafiki",
+                titleEn: "The Rhino Without Friends",
+                category: "mapenzi",
+                emoji: "🦏",
+                color: "from-terracotta-500 to-terracotta-700",
+                badgeClass: "badge-mapenzi",
+                author: "Hadithi ya Kiafrika",
+                age: "6-10",
+                readTime: "7 min",
+                image: "https://images.unsplash.com/photo-1535338454770-8be927b5a00b?w=400&h=300&fit=crop",
+                content: `
+                    <div class="text-center mb-8">
+                        <div class="text-6xl mb-4 animate-float">🦏❤️</div>
+                        <h1 class="text-4xl font-bold text-savanna-900 mb-2">Kifaru Asiye Na Rafiki</h1>
+                        <p class="text-xl text-terracotta-600 mb-4 italic">The Rhino Without Friends</p>
+                        <div class="w-32 h-1 bg-gradient-to-r from-terracotta-500 to-red-500 mx-auto rounded-full"></div>
+                        <p class="text-savanna-600 mt-4">Hadithi ya Kiafrika • Ages 6-10</p>
+                    </div>
+                    <div class="prose prose-lg max-w-none text-savanna-800 leading-relaxed space-y-4">
+                        <p class="text-lg font-semibold text-terracotta-700 border-l-4 border-terracotta-500 pl-4">Kifaru Kizito alikuwa mnyama mkubwa na mwenye nguvu, lakini alikuwa mkorofi sana.</p>
+                        
+                        <p>Aliwakimbiza Sungura, Kima, na hata ndege wadogo. <span class="text-red-600 font-bold">"Nendeni zenu! Mto wote ni wangu!"</span> aliwakejeli. Muda mwingine alikula mimea yote bila kuacha kwa wengine.</p>
+                        
+                        <p>Siku moja, wanyama wengine wakamwacha pekee. Walijenga maboma ya miti <span class="text-savanna-600 italic">(vichaka vya Kiafrika)</span> kuzunguka mto, wakaacha Kifaru nje. Alipoona maji yakikauka, alielewa makosa yake.</p>
+                        
+                        <p>Kifaru aliomba msamaha. <span class="text-acacia-700 font-semibold">"Samahani niliwadhulumu. Tafadhali niruhusuni kunywa maji."</span> Sungura akasema, <span class="text-terracotta-600 italic">"Rafiki hadhulumi rafiki. Tukubali msamaha wake?"</span></p>
+                        
+                        <p>Wanyama wakakubali, na Kifaru akajifunza kuheshimu na kusaidia wengine. Tangu siku hiyo, akawa mnyema na rafiki wa kila mtu.</p>
+                        
+                        <div class="bg-gradient-to-br from-red-50 to-terracotta-50 p-6 rounded-2xl mt-8 border-l-4 border-terracotta-600 shadow-inner">
+                            <h3 class="font-bold text-terracotta-800 mb-2 text-xl">🌟 Somo / Moral:</h3>
+                            <p class="text-terracotta-700 italic text-lg">"Umoja ni nguvu, utengano ni udhaifu. Rafiki ni taji la maisha."</p>
+                            <p class="text-savanna-600 text-sm mt-2">Friendship is precious. Treat others with kindness and respect!</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 4,
+                title: "Panya Mjanja",
+                titleEn: "The Clever Mouse",
+                category: "maarifa",
+                emoji: "🐭",
+                color: "from-sunset-500 to-terracotta-600",
+                badgeClass: "badge-maarifa",
+                author: "Hadithi ya Kiafrika",
+                age: "7-12",
+                readTime: "8 min",
+                image: "https://images.unsplash.com/photo-1425082661705-1834bfd09dca?w=400&h=300&fit=crop",
+                content: `
+                    <div class="text-center mb-8">
+                        <div class="text-6xl mb-4 animate-float-delayed">🐭🦁</div>
+                        <h1 class="text-4xl font-bold text-savanna-900 mb-2">Panya Mjanja</h1>
+                        <p class="text-xl text-terracotta-600 mb-4 italic">The Clever Mouse</p>
+                        <div class="w-32 h-1 bg-gradient-to-r from-sunset-500 to-terracotta-500 mx-auto rounded-full"></div>
+                        <p class="text-savanna-600 mt-4">Hadithi ya Kiafrika • Ages 7-12</p>
+                    </div>
+                    <div class="prose prose-lg max-w-none text-savanna-800 leading-relaxed space-y-4">
+                        <p class="text-lg font-semibold text-sunset-700 border-l-4 border-sunset-500 pl-4">Simba Mnyama alikuwa mfalme wa msitu. Siku moja, alinaswa kwenye mtego wa mwindaji.</p>
+                        
+                        <p>Panya mdogo aliyekuwa karibu akasikia mlio. Ingawa Simba alikuwa amemdhibiti mara nyingi, Panya akamwambia, <span class="text-sunset-600 font-semibold">"Mfalme wangu, naomba nikusaidie."</span></p>
+                        
+                        <p>Simba akacheka kwa uchungu. <span class="text-savanna-600 italic">"Wewe mdogo kama hivi unanisaidia?"</span> Lakini Panya akasema, <span class="text-acacia-700 font-bold">"Usidharau nguvu ndogo. Mchana ukifika utanitakia mema."</span></p>
+                        
+                        <p>Panya akata kamba kwa meno yake madogo kwa muda mrefu. Simba akawa huru! Baadaye, Simba akanaswa tena kwenye mtego wa wawindaji. Panya akamwokoa kwa kukata kamba tena.</p>
+                        
+                        <p>Simba akamshukuru Panya na kuahidi kuwaadilisha wanyama wadogo. Akawa rafiki wa Panya hadi siku za uzee.</p>
+                        
+                        <div class="bg-gradient-to-br from-sunset-50 to-savanna-100 p-6 rounded-2xl mt-8 border-l-4 border-sunset-600 shadow-inner">
+                            <h3 class="font-bold text-sunset-800 mb-2 text-xl">🌟 Somo / Moral:</h3>
+                            <p class="text-sunset-700 italic text-lg">"Kidole kimoja hakivunji chawa. Usidharau mchango wa mtu yeyote."</p>
+                            <p class="text-savanna-600 text-sm mt-2">Even the smallest person can help. Never underestimate anyone!</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 5,
+                title: "Mwanamke Mwenye Bidii",
+                titleEn: "The Diligent Woman",
+                category: "maarifa",
+                emoji: "👩‍🌾",
+                color: "from-savanna-600 to-baobab-700",
+                badgeClass: "badge-maarifa",
+                author: "Hadithi ya Kiafrika",
+                age: "8-14",
+                readTime: "10 min",
+                image: "https://images.unsplash.com/photo-1596386461350-326ea77d337d?w=400&h=300&fit=crop",
+                content: `
+                    <div class="text-center mb-8">
+                        <div class="text-6xl mb-4 animate-float">👩‍🌾💪</div>
+                        <h1 class="text-4xl font-bold text-savanna-900 mb-2">Mwanamke Mwenye Bidii</h1>
+                        <p class="text-xl text-terracotta-600 mb-4 italic">The Diligent Woman</p>
+                        <div class="w-32 h-1 bg-gradient-to-r from-savanna-500 to-baobab-500 mx-auto rounded-full"></div>
+                        <p class="text-savanna-600 mt-4">Hadithi ya Kiafrika • Ages 8-14</p>
+                    </div>
+                    <div class="prose prose-lg max-w-none text-savanna-800 leading-relaxed space-y-4">
+                        <p class="text-lg font-semibold text-savanna-700 border-l-4 border-savanna-500 pl-4">Zamani palikuwa na mwanamke maskini aliyeitwa Mwajuma. Alikuwa mjane na watoto wake watatu.</p>
+                        
+                        <p>Watu walimwonea huruma, lakini Mwajuma alisema, <span class="text-acacia-700 font-semibold">"Machozi hayalishi. Kazi ndiyo inaleta chakula."</span> Kila asubuhi aliamka mapema kulima shamba lake dogo <span class="text-savanna-600 italic">(kando ya mto wa kijiji)</span>.</p>
+                        
+                        <p>Alipandia mbegu za mahindi, alizitunza vizuri. Watoto wake walimsaidia kuchota maji na kuokota kuni. Jirani zake walicheka, <span class="text-savanna-500 italic">"Mbona unajifanya? Umaskini ni wa milele."</span></p>
+                        
+                        <p>Lakini baada ya miezi sita, mahindi yalikuwa ya kutosha. Mwajuma aliuza mahindi, akanunua mbegu zaidi. Baada ya mwaka, alikuwa na shamba kubwa la <span class="text-acacia-600 font-semibold">maua na matunda</span>!</p>
+                        
+                        <p>Sasa watu walimwomba ajira. Mwajuma akawa tajiri na akawafundisha watoto wake, <span class="text-terracotta-700 font-bold">"Usilale usingizi wa mchana. Kazi ni taji la heshima."</span></p>
+                        
+                        <div class="bg-gradient-to-br from-savanna-50 to-baobab-50 p-6 rounded-2xl mt-8 border-l-4 border-savanna-600 shadow-inner">
+                            <h3 class="font-bold text-savanna-800 mb-2 text-xl">🌟 Somo / Moral:</h3>
+                            <p class="text-savanna-700 italic text-lg">"Kazi ni taji la heshima. Usilale usingizi wa mchana."</p>
+                            <p class="text-savanna-600 text-sm mt-2">Hard work brings honor. Laziness leads to poverty. Start small and grow!</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 6,
+                title: "Njiwa Mwenye Uaminifu",
+                titleEn: "The Faithful Dove",
+                category: "mapenzi",
+                emoji: "🕊️",
+                color: "from-sunset-400 to-pink-500",
+                badgeClass: "badge-mapenzi",
+                author: "Hadithi ya Kiafrika",
+                age: "6-10",
+                readTime: "6 min",
+                image: "https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=400&h=300&fit=crop",
+                content: `
+                    <div class="text-center mb-8">
+                        <div class="text-6xl mb-4 animate-float-delayed">🕊️💝</div>
+                        <h1 class="text-4xl font-bold text-savanna-900 mb-2">Njiwa Mwenye Uaminifu</h1>
+                        <p class="text-xl text-terracotta-600 mb-4 italic">The Faithful Dove</p>
+                        <div class="w-32 h-1 bg-gradient-to-r from-sunset-400 to-pink-500 mx-auto rounded-full"></div>
+                        <p class="text-savanna-600 mt-4">Hadithi ya Kiafrika • Ages 6-10</p>
+                    </div>
+                    <div class="prose prose-lg max-w-none text-savanna-800 leading-relaxed space-y-4">
+                        <p class="text-lg font-semibold text-pink-700 border-l-4 border-pink-500 pl-4">Njiwa mwanamke aliishi na mume wake Gungu katika mti wa miba <span class="text-savanna-600 italic">(miembe ya kijiji)</span>.</p>
+                        
+                        <p>Siku moja, Gungu alikwenda kutafuta chakula mbali. Alikwenda siku nzima na kurudi jioni. Lakini siku iliyofuata, Gungu hakuonekana. Njiwa akangoja siku tatu.</p>
+                        
+                        <p>Wanyama wengine walimwambia, <span class="text-savanna-500 italic">"Acha kumngoja. Gungu amekufa au amekuacha."</span> Lakini Njiwa akasema, <span class="text-pink-600 font-bold">"Mume wangu aliniahidi atarudi. Nitaamini ahadi yake."</span></p>
+                        
+                        <p>Siku ya saba, Gungu alirudi akiwa mchovu! Alikuwa amenaswa na mtego lakini aliweza kutoroka. Njiwa alifurahi sana na kuimba <span class="text-sunset-600 italic">wimbo wa furaha</span>.</p>
+                        
+                        <p>Tangu siku hiyo, Njiwa na Gungu walikuwa na watoto wengi. Hadithi yao inasimuliwa kama mfano wa upendo wa kweli na uaminifu.</p>
+                        
+                        <div class="bg-gradient-to-br from-pink-50 to-sunset-50 p-6 rounded-2xl mt-8 border-l-4 border-pink-500 shadow-inner">
+                            <h3 class="font-bold text-pink-800 mb-2 text-xl">🌟 Somo / Moral:</h3>
+                            <p class="text-pink-700 italic text-lg">"Uaminifu ni dhahabu. Upendo wa kweli huvumilia na kusubiri."</p>
+                            <p class="text-savanna-600 text-sm mt-2">Faithfulness is golden. True love waits and believes!</p>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        let artGallery = [
+            { id: 1, artist: "Amina, 9", title: "Simba wa Msitu", image: "https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=300&h=400&fit=crop", likes: 24 },
+            { id: 2, artist: "Juma, 12", title: "Jua la Africa", image: "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=300&h=300&fit=crop", likes: 31 },
+            { id: 3, artist: "Zahra, 7", title: "Mti wa Matunda", image: "https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?w=300&h=350&fit=crop", likes: 18 },
+            { id: 4, artist: "Omari, 10", title: "Mamba Mzee", image: "https://images.unsplash.com/photo-1518467166778-b88f373ffec7?w=300&h=400&fit=crop", likes: 42 },
+            { id: 5, artist: "Fatima, 8", title: "Ndege wa Rangirangi", image: "https://images.unsplash.com/photo-1452570053594-1b985d6ea890?w=300&h=300&fit=crop", likes: 27 },
+            { id: 6, artist: "Kofi, 11", title: "Kilimanjaro", image: "https://images.unsplash.com/photo-1589553416260-f586c8f1514f?w=300&h=350&fit=crop", likes: 35 }
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderStories('all');
+            renderGallery();
+            
+            window.addEventListener('scroll', () => {
+                const nav = document.getElementById('navbar');
+                if (window.scrollY > 50) {
+                    nav.classList.add('shadow-xl', 'bg-savanna-100', 'bg-opacity-95');
+                    nav.classList.remove('glass-earth');
+                } else {
+                    nav.classList.remove('shadow-xl', 'bg-savanna-100', 'bg-opacity-95');
+                    nav.classList.add('glass-earth');
+                }
+            });
+        });
+
+        function renderStories(filter) {
+            const grid = document.getElementById('stories-grid');
+            grid.innerHTML = '';
+            
+            const filtered = filter === 'all' ? stories : stories.filter(s => s.category === filter);
+            
+            filtered.forEach((story, index) => {
+                const card = document.createElement('div');
+                card.className = `story-card bg-savanna-50 rounded-3xl overflow-hidden shadow-lg cursor-pointer transform transition-all duration-500 opacity-0 translate-y-10 border-2 border-savanna-200`;
+                card.style.animation = `fadeInUp 0.5s ease forwards ${index * 0.1}s`;
+                card.onclick = () => openStory(story.id);
+                
+                card.innerHTML = `
+                    <div class="h-48 bg-gradient-to-br ${story.color} relative overflow-hidden">
+                        <img src="${story.image}" alt="${story.title}" class="w-full h-full object-cover mix-blend-overlay opacity-80">
+                        <div class="absolute top-4 right-4 text-4xl animate-float drop-shadow-lg">${story.emoji}</div>
+                        <div class="absolute bottom-4 left-4 bg-white bg-opacity-90 px-3 py-1 rounded-full text-sm font-bold text-savanna-800 shadow-md">
+                            ${story.readTime} read
+                        </div>
+                        <div class="absolute top-4 left-4 ${story.badgeClass} text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide shadow-md">
+                            ${story.category}
+                        </div>
+                    </div>
+                    <div class="p-6 bg-savanna-50">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-savanna-600 text-sm font-semibold">Ages ${story.age}</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-savanna-900 mb-1 leading-tight">${story.title}</h3>
+                        <p class="text-sm text-terracotta-600 italic mb-3">${story.titleEn}</p>
+                        <p class="text-savanna-600 mb-4">by ${story.author}</p>
+                        <button class="w-full py-3 rounded-xl bg-gradient-to-r from-savanna-200 to-savanna-300 text-savanna-800 font-bold hover:from-terracotta-500 hover:to-savanna-500 hover:text-white transition-all flex items-center justify-center gap-2 group shadow-md">
+                            Soma Hadithi 
+                            <span class="transform group-hover:translate-x-1 transition-transform">→</span>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterStories(category) {
+            document.querySelectorAll('.story-filter').forEach(btn => {
+                if (btn.dataset.category === category) {
+                    btn.classList.remove('bg-savanna-200', 'text-savanna-800', 'border-transparent');
+                    btn.classList.add('bg-terracotta-600', 'text-white', 'border-terracotta-700');
+                } else {
+                    btn.classList.add('bg-savanna-200', 'text-savanna-800', 'border-transparent');
+                    btn.classList.remove('bg-terracotta-600', 'text-white', 'border-terracotta-700');
+                }
+            });
+            renderStories(category);
+        }
+
+        function renderGallery() {
+            const container = document.getElementById('art-gallery');
+            container.innerHTML = '';
+            
+            artGallery.forEach((art, index) => {
+                const item = document.createElement('div');
+                item.className = 'break-inside-avoid mb-4 group cursor-pointer';
+                item.innerHTML = `
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg transition-all duration-300 group-hover:shadow-2xl group-hover:scale-[1.02] border-2 border-savanna-200">
+                        <img src="${art.image}" alt="${art.title}" class="w-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-savanna-900 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                            <h4 class="text-white font-bold text-lg drop-shadow-md">${art.title}</h4>
+                            <p class="text-savanna-200 text-sm">by ${art.artist}</p>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="likeArt(${art.id}, event)" class="bg-terracotta-500 bg-opacity-90 backdrop-blur-sm px-3 py-1 rounded-full text-white text-sm hover:bg-terracotta-600 transition-all flex items-center gap-1 shadow-md">
+                                    <span>❤️</span> <span id="likes-${art.id}">${art.likes}</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function likeArt(id, event) {
+            event.stopPropagation();
+            const art = artGallery.find(a => a.id === id);
+            if (art) {
+                art.likes++;
+                document.getElementById(`likes-${id}`).textContent = art.likes;
+                showToast('Umelipenda sanaa hii! ❤️');
+            }
+        }
+
+        function openStory(id) {
+            const story = stories.find(s => s.id === id);
+            if (!story) return;
+            
+            document.getElementById('story-content').innerHTML = story.content;
+            document.getElementById('story-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeStoryModal() {
+            document.getElementById('story-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function openUploadModal() {
+            document.getElementById('upload-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeUploadModal() {
+            document.getElementById('upload-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            clearUpload();
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.currentTarget.classList.add('dragover');
+        }
+
+        function handleDragLeave(e) {
+            e.currentTarget.classList.remove('dragover');
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length) processFile(files[0]);
+        }
+
+        function handleFileSelect(e) {
+            const file = e.target.files[0];
+            if (file) processFile(file);
+        }
+
+        function processFile(file) {
+            if (!file.type.startsWith('image/')) {
+                showToast('Tafadhali pakia picha! 🖼️');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                document.getElementById('image-preview').src = e.target.result;
+                document.getElementById('preview-container').classList.remove('hidden');
+                document.getElementById('upload-zone').classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearUpload() {
+            document.getElementById('file-input').value = '';
+            document.getElementById('preview-container').classList.add('hidden');
+            document.getElementById('upload-zone').classList.remove('hidden');
+        }
+
+        function submitArt() {
+            const name = document.getElementById('artist-name').value;
+            const title = document.getElementById('art-title').value;
+            const age = document.getElementById('artist-age').value;
+            const preview = document.getElementById('image-preview').src;
+            
+            if (!name || !title || !age || document.getElementById('preview-container').classList.contains('hidden')) {
+                showToast('Jaza sehemu zote! ⚠️');
+                return;
+            }
+            
+            const newArt = {
+                id: artGallery.length + 1,
+                artist: `${name}, ${age}`,
+                title: title,
+                image: preview,
+                likes: 0
+            };
+            
+            artGallery.unshift(newArt);
+            renderGallery();
+            closeUploadModal();
+            showToast('Sanaa yako imepakiwa! 🎉');
+            
+            document.getElementById('artist-name').value = '';
+            document.getElementById('art-title').value = '';
+            document.getElementById('artist-age').value = '';
+        }
+
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        function toggleMobileMenu() {
+            showToast('Menyu ya simu inakuja hivi karibuni! 📱');
+        }
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeInUp {
+                to { opacity: 1; transform: translateY(0); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
